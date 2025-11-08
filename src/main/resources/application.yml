@@ -1,0 +1,61 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /ai
+spring:
+  profiles:
+    active: local
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/my_db
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3307/my_db?useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: change_it
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key: demo
+      model-name: gpt-4o-mini
+      log-requests: true
+      log-responses: true
+  community:
+    dashscope:
+      chat-model:
+        model-name: qwen3-max
+      streaming-chat-model:
+        model-name: qwen-plus
+      embedding-model:
+        model-name: text-embedding-v2
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health, info"
